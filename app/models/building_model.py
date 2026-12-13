@@ -26,7 +26,7 @@ class Building(Base):
         nullable=False
     )
 
-    society:Mapped["Society"] = relationship(
+    society = relationship(
         "Society",
         back_populates="buildings"
     )

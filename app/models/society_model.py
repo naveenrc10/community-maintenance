@@ -6,6 +6,7 @@ from app.database.base import Base
 from app.models.building_model import Building
 
 
+
 class Society(Base):
 
     __tablename__ = "society"
