@@ -6,7 +6,7 @@ from sqlalchemy.orm import mapped_column
 from sqlalchemy.orm import relationship
 
 from app.database.base import Base
-
+from app.models.society_model import Society
 
 class Building(Base):
 
