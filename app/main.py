@@ -7,6 +7,9 @@ from app.models.building_model import Building
 from app.database.session import get_session
 from app.services.society_service import SocietyService
 from app.schemas.society_schema import SocietyCreate
+from fastapi import FastAPI
+from app.api.society_api import router as society_router
+
 import os
 
 load_dotenv()
@@ -17,23 +20,13 @@ def show_version():
 def create_tables():
     Base.metadata.create_all(bind=engine)
     print("Tables created successfully")
+create_tables()
 
-def start_application():
-    create_tables()
-    session = get_session()
-    society_schema = SocietyCreate(name="test",address="Address")
+app = FastAPI(
+    title="Community Maintenance System"
+)
 
-    
-    service = SocietyService()
-    """society = service.create_society(
-            session=session,
-            request=society_schema
-    )"""
-    
-    all_society = service.get_all_societies(session=session)
-    for society in all_society:
-         print(f"{society.id} {society.name} {society.address}")
-
-start_application()
-show_version()
+app.include_router(
+    society_router
+)
 
