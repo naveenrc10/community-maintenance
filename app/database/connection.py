@@ -23,7 +23,7 @@ engine =create_engine(database_url,
 
 
 def test_database_connection():
-    print(database_url)
+    
     with engine.connect() as connection:
         result = connection.execute(text("select 1"))
         print("Connect to DB")

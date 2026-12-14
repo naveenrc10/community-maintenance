@@ -2,23 +2,38 @@ from fastapi import APIRouter
 from fastapi import Depends
 from sqlalchemy.orm import Session
 
-from app.services.society_service import SocietyService
 from app.database.dependencies import get_db
-from fastapi import Depends
+from app.schemas.society_schema import SocietyCreate,SocietyResponse
 
-router    = APIRouter(
-    prefix="/societies",
-    tags=["Societies"]
+from app.services.society_service import SocietyService
+
+router = APIRouter(
+    prefix="/society",
+    tags=["society"]
 )
 
 
-@router.get("/")
-def get_societies(
+@router.post(
+    "",
+    response_model=SocietyResponse
+)
+def create_society(
+    society: SocietyCreate,
     db: Session = Depends(get_db)
 ):
-    service = SocietyService()
+    service = SocietyService(db=db)
 
-    return service.get_all_societies(
-        session=db
-    )
-    
+    return service.create_society(society)
+
+
+@router.get(
+    "/{society_id}",
+    response_model=SocietyResponse
+)
+def get_society(
+    society_id: int,
+    db: Session = Depends(get_db)
+):
+    service = SocietyService(db)
+
+    return service.get_society_by_id(society_id)

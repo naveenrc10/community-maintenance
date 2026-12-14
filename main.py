@@ -32,8 +32,11 @@ app.include_router(
 )
 
 
+
 """
 session = get_session()
 societyservice = SocietyService()
+societyservice.create_society(session,)
+
 print(societyservice.get_all_societies(session=session))
 """
