@@ -6,7 +6,7 @@ import psycopg2
 from app.core.config import settings
 
 database_url = (
-    f"postgresql://{settings.DB_USER}:"
+    f"postgresql+psycopg2://{settings.DB_USER}:"
     f"{settings.DB_PASSWORD}@"
     f"{settings.DB_HOST}:"
     f"{settings.DB_PORT}/"
@@ -23,6 +23,7 @@ engine =create_engine(database_url,
 
 
 def test_database_connection():
+    print(database_url)
     with engine.connect() as connection:
         result = connection.execute(text("select 1"))
         print("Connect to DB")
