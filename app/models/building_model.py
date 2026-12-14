@@ -6,7 +6,7 @@ from sqlalchemy.orm import mapped_column
 from sqlalchemy.orm import relationship
 
 from app.database.base import Base
-
+from app.models.flat_model import Flat
 
 class Building(Base):
 
@@ -30,3 +30,8 @@ class Building(Base):
         "Society",
         back_populates="buildings"
     )
+    
+    flats:Mapped[list["Flat"]] = relationship(
+            "Flat",
+            back_populates="building"
+        )

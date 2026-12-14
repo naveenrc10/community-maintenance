@@ -22,7 +22,7 @@ class SocietyRepository:
         return society
     
     
-    def get_by_Id(
+    def get_by_id(
             self,
             id:int
             
@@ -43,8 +43,14 @@ class SocietyRepository:
             .first()
         )
         
-    def get_all(
-        self,
-        session
-        ):
+    def get_all(self) -> list[Society]:
         return self.db.query(Society).all()
+    
+    def update(
+        self,
+        society: Society
+    ) -> Society:
+        self.db.commit()
+        self.db.refresh(society)
+
+        return society

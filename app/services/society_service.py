@@ -17,6 +17,26 @@ class SocietyService:
             name=request.name,
             address=request.address
         )
+      
+        
+    def update_society(
+        self,
+        society_id: int,
+        society_data: SocietyCreate
+    ) -> Society:
+
+        society = self.repository.get_by_id(society_id)
+
+        if society is None:
+            raise ValueError(
+                f"Society {society_id} not found"
+            )
+
+        society.name = society_data.name
+        society.address = society_data.address
+
+        return self.repository.update(society)
+       
     
     def get_society_by_id(
             self,
@@ -25,8 +45,5 @@ class SocietyService:
             return self.repository.get_by_Id(id=id)
         
         
-    def get_all_societies(
-    self,
-    session
-    ):
-        return self.repository.get_all(session)
+    def get_all_societies(self) -> list[Society]:
+        return self.repository.get_all()

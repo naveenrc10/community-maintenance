@@ -37,3 +37,29 @@ def get_society(
     service = SocietyService(db)
 
     return service.get_society_by_id(society_id)
+
+
+@router.get(
+    "/",
+    response_model=list[SocietyResponse]
+)
+def get_all_societies(
+    db: Session = Depends(get_db)
+):
+    service = SocietyService(db)
+
+    return service.get_all_societies()
+
+
+@router.put(
+    "/{society_id}",
+    response_model=SocietyResponse
+)
+def update_society(
+    society_id: int,
+    society: SocietyCreate,
+    db: Session = Depends(get_db)
+):
+    service = SocietyService(db)
+
+    return service.update_society(society_id=society_id,society_data= society)

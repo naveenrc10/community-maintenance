@@ -23,24 +23,19 @@ class BuildingRepository:
     
     def update(
         self,
-        id:int,
-        name:str,
-        society_id: int
-    ):
-        building = Building(
-                    id= id,
-                    name=name,
-                    society_id=society_id
-                )
-        self.db.add(building)
+        building: Building
+    ) -> Building:
+             
         self.db.commit()
-        
-        
+        self.db.refresh(building)
+        return building
+
+
+    
     def get_all(
-        self,
-        session
-        ):
-        return session.query(Building).all()
+        self
+        ) -> list[Building]:
+        return self.db.query(Building).all()
     
     
     def get_by_society_id(
@@ -69,11 +64,14 @@ class BuildingRepository:
             .first()
         )
         
-    def update(
-        self,
-        building: Building
-    ) -> Building:
-        self.db.commit()
-        self.db.refresh(building)
-
-        return building
+    def get_by_id(
+               self,
+               id:int
+               
+           ) -> Building | None :
+               
+               return self.db.get(
+                   Building,
+                   id
+               )
+           
